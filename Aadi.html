@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poetic Invite</title>
+<style>
+  body {
+    font-family: 'Georgia', serif;
+    background: #ffc0cb; /* baby pink */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  #container {
+    background: #fff0f5;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    height: 400px; /* define height so moving button stays inside */
+    overflow: hidden;
+  }
+  #text {
+    font-size: 18px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  #nextBtn, .optionBtn {
+    background-color: #ffb6c1;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+    transition: background 0.3s;
+    position: absolute;
+  }
+  #nextBtn:hover, .optionBtn:hover {
+    background-color: #ff99aa;
+  }
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="container">
+  <div id="text">Jo poochna hai tumse, hai to bhot aam si baat, par shayad poochne ka tareeka isse khaas bana dega. 😊</div>
+  <button id="nextBtn" style="position: relative;">Click to next ➡️</button>
+</div>
+
+<script>
+const pages = [
+  "Jo aam si baat ko bhi khaas bana de, wahi to shaayr hote hain. ✍️",
+  "Kaafi din ho gaye hain iss baat ko, kyunki kaafi din ho gaye hain mulaqaat ko. 🌿",
+  "Kahne ko to shaayar hoon, par kambhakt unse poochne ko alfaaz nahi. 🤐",
+  "Yeh milna tumse sirf ek bahana hota hai, bhot kuch sunna tumse, bhot kuch sunana hota hai. 🕊️",
+  "Ab jo poochna hai tumse, vo bas 2 kadam par hai. 👣",
+  "Saturday, Evening? 🌅",
+  "You’ve heard me so much, now I want to hear your rhyme,\nI want to feel something different this time,\nCan I hold your hand for a walk by Sukhna’s tide?\nA quiet stroll, your presence close by my side? 💫",
+];
+
+let current = 0;
+const textDiv = document.getElementById('text');
+const nextBtn = document.getElementById('nextBtn');
+
+nextBtn.addEventListener('click', () => {
+  if (current < pages.length - 1) {
+    current++;
+    textDiv.innerText = pages[current];
+    if (current === pages.length - 1) {
+      nextBtn.classList.add('hidden');
+      showOptions();
+    }
+  }
+});
+
+function showOptions() {
+  const container = document.getElementById('container');
+
+  // Yes button (normal)
+  const optionA = document.createElement('button');
+  optionA.innerText = "Definitely Ritesh 😭";
+  optionA.classList.add('optionBtn');
+  optionA.style.left = '50px';
+  optionA.style.top = '300px';
+  optionA.onclick = () => {
+    textDiv.innerText = "Yay! 🌸 Can’t wait! Just walking and talking with you will be the best part of my day. 😊";
+    optionA.remove();
+    optionB.remove();
+  };
+
+  // No button (moving)
+  const optionB = document.createElement('button');
+  optionB.innerText = "Sorry, but no 😔";
+  optionB.classList.add('optionBtn');
+  optionB.style.left = '250px';
+  optionB.style.top = '300px';
+
+  // Move away on hover
+  optionB.addEventListener('mouseenter', () => {
+    const containerRect = container.getBoundingClientRect();
+    const maxX = containerRect.width - optionB.offsetWidth - 10;
+    const maxY = containerRect.height - optionB.offsetHeight - 10;
+
+    let newX = Math.random() * maxX;
+    let newY = Math.random() * maxY;
+
+    optionB.style.left = newX + 'px';
+    optionB.style.top = newY + 'px';
+  });
+
+  container.appendChild(optionA);
+  container.appendChild(optionB);
+}
+</script>
+
+</body>
+</html>
